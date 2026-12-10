@@ -30,7 +30,7 @@
     * { box-sizing: border-box; }
     /* Safari 26 färbt die Leisten getrennt: oben/unten nach einem fest stehenden (fixed/sticky),
        vollbreiten Element am Rand, sonst nach dem Seitenhintergrund.
-       Oben: blauer Streifen .tint-top (12 px hoch, 5 px sichtbar). Unten: heller, fest stehender Fußbereich.
+       Oben: blauer Streifen .tint-top (12 px hoch, 5 px sichtbar). Unten: Seitenhintergrund (Fußbereich ohne Farbe).
        Ältere Safari-Versionen nutzen weiterhin theme-color. */
     html, body { margin: 0; background-color: var(--bg); }
     .tint-top {
@@ -256,8 +256,10 @@
       position: sticky;
       bottom: 0;
       z-index: 5;
-      background-color: var(--bg);
-      box-shadow: 0 -10px 24px rgba(21, 40, 77, .06);
+      /* keine Hintergrundfarbe: Safari nimmt für die untere Leiste dann den Seitenhintergrund (body).
+         Deckend ist der Bereich trotzdem – über ein einfarbiges Hintergrundbild in Seitenfarbe. */
+      background-color: transparent;
+      background-image: linear-gradient(var(--bg), var(--bg));
       padding: 24px 24px calc(24px + env(safe-area-inset-bottom));
     }
     .save {
