@@ -288,7 +288,6 @@
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
     .chips li { padding: 4px 10px; border-radius: 999px; background: #f0f3f8; font-size: 13px; color: #2b3240; }
     .chips.accent li { background: #e3ecfa; color: var(--navy-1); font-weight: 500; }
-    .langs { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
 
     .vcard {
       display: block;
@@ -419,7 +418,9 @@
       .p-head .ico { width: 34px; height: 34px; border-radius: 10px; }
       .p-head .ico svg { width: 19px; height: 19px; }
       .p-head h2 { font-size: 16px; }
-      .skills h3 { margin: 8px 0 5px; }
+      .skills h3 { margin: 7px 0 4px; }
+      .chips { gap: 5px; }
+      .chips li { padding: 3px 9px; }
       .slider { padding: 16px 0 18px; }
     }
     @media (max-width: 559px) and (max-height: 600px) {
@@ -610,7 +611,8 @@
             <ul class="chips"><li>Python</li><li>FastAPI</li><li>Django</li><li>REST/OpenAPI</li><li>PostgreSQL</li><li>TypeScript</li><li>Vue 3</li></ul>
             <h3>Betrieb</h3>
             <ul class="chips"><li>Docker</li><li>Kubernetes</li><li>CI/CD</li><li>Release-Automatisierung</li><li>SSO</li></ul>
-            <p class="langs">Deutsch (Muttersprache) · Englisch (C1)</p>
+            <h3>Sprachen</h3>
+            <ul class="chips"><li>Deutsch (Muttersprache)</li><li>Englisch (C1)</li></ul>
           </div>
         </article></div>
       </div>
