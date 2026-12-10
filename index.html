@@ -168,23 +168,23 @@
 
     /* ---------- Kontaktkarte (erst nach Scrollen oder Tippen sichtbar) ---------- */
     .contact {
-      /* genau der sichtbare Bereich über dem Knopf; die Karte steht darin senkrecht mittig */
+      /* genau der sichtbare Bereich über dem Knopf: Punkte oben, Karte im Rest senkrecht mittig */
       min-height: calc(100vh - var(--footer-h));
       min-height: calc(100svh - var(--footer-h));
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding: 16px 0 20px;
+      padding: 22px 0 8px;
     }
 
     /* Horizontal wischbare Karten: jede Karte füllt die volle Breite, Nachbarn bleiben unsichtbar */
     .slider {
+      flex: 1;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       overflow-x: auto;
       overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory;
-      padding: 18px 0 30px;
+      padding: 24px 0 24px;
       scrollbar-width: none;
     }
     .slider::-webkit-scrollbar { display: none; }
@@ -201,7 +201,7 @@
       display: flex;
       justify-content: center;
       gap: 8px;
-      margin: 0 0 -2px;
+      margin: 0;
       padding: 0;
     }
     .dots button {
@@ -420,7 +420,7 @@
       .p-head .ico svg { width: 19px; height: 19px; }
       .p-head h2 { font-size: 16px; }
       .skills h3 { margin: 8px 0 5px; }
-      .slider { padding: 14px 0 26px; }
+      .slider { padding: 16px 0 18px; }
     }
     @media (max-width: 559px) and (max-height: 600px) {
       header { padding-top: calc(10px + env(safe-area-inset-top)); padding-bottom: 66px; }
@@ -432,7 +432,7 @@
       .about { font-size: 15.5px; padding: 16px 0 8px; }
       .more { margin-bottom: 14px; }
       .more .chev { width: 36px; height: 36px; }
-      .contact { padding: 10px 0 12px; }
+      .contact { padding: 12px 0 4px; }
       .p-head { padding: 14px 18px 4px; }
       .tl { padding: 6px 18px 14px; }
       .tl li { padding-bottom: 10px; }
