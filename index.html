@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Dr. Markus Matoni – Solution Architect / Software Engineer</title>
-  <meta name="description" content="Digitale Visitenkarte von Dr. Markus Matoni, Solution Architect / Software Engineer.">
+  <title>Dr. Markus Matoni – Solution Architect &amp; Software Engineer</title>
+  <meta name="description" content="Digitale Visitenkarte von Dr. Markus Matoni, Solution Architect &amp; Software Engineer.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#16294f">
+  <!-- Farbe der Safari-/Chrome-Leiste oben = obere Kante des Kopfbereichs -->
+  <meta name="theme-color" content="#15284d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Dr. Markus Matoni">
-  <meta property="og:description" content="Solution Architect / Software Engineer – Kontakt speichern">
+  <meta property="og:description" content="Solution Architect &amp; Software Engineer – Kontakt speichern">
   <meta property="og:image" content="https://mmarkus1.github.io/visitenkarte/foto.jpg">
   <link rel="icon" href="foto.jpg">
   <link rel="apple-touch-icon" href="foto.jpg">
@@ -19,15 +22,16 @@
       --navy-2: #2a5aa0;
       --bg: #f3f5f9;
       --text: #15171c;
-      --muted: #5a6272;
-      --line: #dde4ef;
+      --icon: #1c3561;
+      --subtitle: #c3d5f2;
       --accent: #1f4a8a;
-      --subtitle: #a9c4ef;
     }
     * { box-sizing: border-box; }
+    /* Seitenhintergrund in der Kopffarbe: Safari färbt damit Statusleiste und Überscroll-Bereich oben */
+    html { background-color: var(--navy-1); }
     html, body { margin: 0; }
     body {
-      background: var(--bg);
+      background-color: var(--navy-1);
       color: var(--text);
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -43,82 +47,64 @@
       background: var(--bg);
     }
     header {
-      background: linear-gradient(165deg, var(--navy-1) 0%, var(--navy-2) 100%);
-      clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
+      /* senkrechter Verlauf: die oberste Zeile hat überall genau --navy-1 */
+      background: linear-gradient(180deg, var(--navy-1) 0%, var(--navy-2) 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);
       color: #fff;
       text-align: center;
-      padding: calc(56px + env(safe-area-inset-top)) 24px 72px;
+      padding: calc(48px + env(safe-area-inset-top)) 20px 112px;
     }
     .photo {
       width: 136px;
       height: 136px;
       border-radius: 50%;
-      border: 5px solid #e8edf5;
+      border: 6px solid #fff;
       object-fit: cover;
       display: block;
       margin: 0 auto 22px;
       box-shadow: 0 10px 30px rgba(8, 20, 45, .35);
     }
     h1 {
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 700;
       letter-spacing: -.02em;
       margin: 0 0 8px;
     }
     .role {
       color: var(--subtitle);
-      font-size: 18px;
-      line-height: 1.35;
+      font-size: clamp(14px, 4.3vw, 18px);
+      white-space: nowrap;
       margin: 0;
     }
-    .sr {
-      position: absolute; width: 1px; height: 1px; overflow: hidden;
-      clip: rect(0 0 0 0); white-space: nowrap;
-    }
-    .place {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin: 14px 0 0;
-      color: rgba(255, 255, 255, .72);
-      font-size: 15px;
-    }
-    .place svg { width: 16px; height: 16px; }
     main {
       flex: 1;
       display: flex;
       flex-direction: column;
-      padding: 20px 24px calc(28px + env(safe-area-inset-bottom));
+      padding: 0 24px calc(28px + env(safe-area-inset-bottom));
     }
     .links {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      gap: 28px;
       list-style: none;
-      margin: 0;
+      margin: -58px 0 0;
       padding: 0;
     }
     .links a {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding: 20px 12px 16px;
+      display: grid;
+      place-items: center;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
       background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
-      transition: border-color .15s, box-shadow .15s, transform .15s;
+      color: var(--icon);
+      box-shadow: 0 10px 26px rgba(21, 40, 77, .16);
+      transition: transform .15s, box-shadow .15s;
     }
-    .links a:hover {
-      border-color: #c3cfe2;
-      box-shadow: 0 6px 18px rgba(21, 40, 77, .08);
-    }
-    .links a:active { transform: scale(.98); }
-    .links svg { width: 40px; height: 40px; color: var(--accent); }
+    .links a:hover { box-shadow: 0 12px 30px rgba(21, 40, 77, .24); }
+    .links a:active { transform: scale(.95); }
+    .links svg { width: 34px; height: 34px; }
     .save {
       margin-top: auto;
       display: flex;
@@ -135,11 +121,12 @@
       text-decoration: none;
       box-shadow: 0 8px 20px rgba(31, 74, 138, .25);
     }
-    .spacer { flex: 0 0 32px; }
+    .spacer { flex: 0 0 40px; }
     .save:hover { background: #193e75; }
     .save:focus-visible, .links a:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 3px; }
     @media (min-width: 560px) {
-      body { background: #dde3ec; padding: 48px 16px; }
+      html, body { background: #dde3ec; }
+      body { padding: 48px 16px; }
       .card {
         min-height: 0;
         border-radius: 32px;
@@ -155,26 +142,19 @@
     <header>
       <img class="photo" src="foto.jpg" width="136" height="136" alt="Porträtfoto von Dr. Markus Matoni">
       <h1>Dr. Markus Matoni</h1>
-      <p class="role">Solution Architect<span class="sr"> / </span><br>Software Engineer</p>
-      <p class="place">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        Hannover
-      </p>
+      <p class="role">Solution Architect &amp; Software Engineer</p>
     </header>
 
     <main>
       <ul class="links">
         <li>
-          <a href="mailto:markus.matoni@gmail.com" aria-label="E-Mail an markus.matoni@gmail.com">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6.2L21 7"/></svg>
-            E-Mail
+          <a href="mailto:markus.matoni@gmail.com" aria-label="E-Mail an markus.matoni@gmail.com" title="E-Mail">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4.8" width="18.4" height="14.4" rx="3"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>
           </a>
         </li>
         <li>
-          <a href="https://www.linkedin.com/in/markus-matoni/" rel="noopener" aria-label="LinkedIn-Profil von Markus Matoni">
-            <!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
-            <svg aria-hidden="true" viewBox="96 96 448 448" fill="currentColor"><path d="M160 96C124.7 96 96 124.7 96 160L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 160C544 124.7 515.3 96 480 96L160 96zM165 266.2L231.5 266.2L231.5 480L165 480L165 266.2zM236.7 198.5C236.7 219.8 219.5 237 198.2 237C176.9 237 159.7 219.8 159.7 198.5C159.7 177.2 176.9 160 198.2 160C219.5 160 236.7 177.2 236.7 198.5zM413.9 480L413.9 376C413.9 351.2 413.4 319.3 379.4 319.3C344.8 319.3 339.5 346.3 339.5 374.2L339.5 480L273.1 480L273.1 266.2L336.8 266.2L336.8 295.4L337.7 295.4C346.6 278.6 368.3 260.9 400.6 260.9C467.8 260.9 480.3 305.2 480.3 362.8L480.3 480L413.9 480z"/></svg>
-            LinkedIn
+          <a href="https://www.linkedin.com/in/markus-matoni/" rel="noopener" aria-label="LinkedIn-Profil von Markus Matoni" title="LinkedIn">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="4"/><path d="M8 10.5V17"/><circle cx="8" cy="7.4" r=".4" fill="currentColor"/><path d="M11.8 17v-6.5M11.8 13.6a2.6 2.6 0 0 1 5.2 0V17"/></svg>
           </a>
         </li>
       </ul>
