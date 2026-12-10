@@ -168,8 +168,13 @@
 
     /* ---------- Kontaktkarte (erst nach Scrollen oder Tippen sichtbar) ---------- */
     .contact {
-      padding: 8px 24px 32px;
-      scroll-margin-top: 16px;
+      /* genau der sichtbare Bereich über dem Knopf; die Karte steht darin senkrecht mittig */
+      min-height: calc(100vh - var(--footer-h));
+      min-height: calc(100svh - var(--footer-h));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px 24px;
     }
     .vcard {
       display: block;
@@ -307,6 +312,12 @@
       .about { font-size: 15.5px; padding: 16px 0 8px; }
       .more { margin-bottom: 14px; }
       .more .chev { width: 36px; height: 36px; }
+      .contact { padding: 14px 24px; }
+      .vc-head { padding: 16px 18px; }
+      .vc-photo { width: 54px; height: 54px; }
+      .vc-fields .row { padding: 9px 18px; }
+      .vc-fields .ico { width: 38px; height: 38px; border-radius: 12px; }
+      .vc-hint { padding: 11px 18px 12px; }
     }
 
     @media (min-width: 560px) {
@@ -320,6 +331,7 @@
         box-shadow: 0 24px 60px rgba(21, 40, 77, .18);
       }
       .hero { min-height: 0; padding-bottom: 0; }
+      .contact { min-height: 0; padding: 8px 24px 32px; }
       header { padding-top: 32px; }
       .about { padding: 30px 0 22px; }
       .more { margin-top: 0; }
