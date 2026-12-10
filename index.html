@@ -180,11 +180,11 @@
     /* Horizontal wischbare Karten: jede Karte füllt die volle Breite, Nachbarn bleiben unsichtbar */
     .slider {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       overflow-x: auto;
       overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory;
-      padding: 18px 0 36px;
+      padding: 18px 0 30px;
       scrollbar-width: none;
     }
     .slider::-webkit-scrollbar { display: none; }
@@ -201,7 +201,7 @@
       display: flex;
       justify-content: center;
       gap: 8px;
-      margin: -16px 0 0;
+      margin: 0 0 -2px;
       padding: 0;
     }
     .dots button {
@@ -420,7 +420,7 @@
       .p-head .ico svg { width: 19px; height: 19px; }
       .p-head h2 { font-size: 16px; }
       .skills h3 { margin: 8px 0 5px; }
-      .slider { padding: 16px 0 32px; }
+      .slider { padding: 14px 0 26px; }
     }
     @media (max-width: 559px) and (max-height: 600px) {
       header { padding-top: calc(10px + env(safe-area-inset-top)); padding-bottom: 66px; }
@@ -506,6 +506,12 @@
     </section>
 
     <section class="contact" id="kontakt" aria-label="Mehr über mich">
+      <div class="dots" role="tablist" aria-label="Karte wählen">
+        <button type="button" aria-label="Kontakt" aria-current="true"></button>
+        <button type="button" aria-label="Berufserfahrung" aria-current="false"></button>
+        <button type="button" aria-label="Ausbildung" aria-current="false"></button>
+        <button type="button" aria-label="Fähigkeiten" aria-current="false"></button>
+      </div>
       <div class="slider" tabindex="0" aria-label="Karten, horizontal wischen">
         <div class="slide" id="p-kontakt"><a class="vcard" href="kontakt.vcf" aria-label="Kontaktkarte als vCard herunterladen">
           <div class="vc-head">
@@ -607,12 +613,6 @@
             <p class="langs">Deutsch (Muttersprache) · Englisch (C1)</p>
           </div>
         </article></div>
-      </div>
-      <div class="dots" role="tablist" aria-label="Karte wählen">
-        <button type="button" aria-label="Kontakt" aria-current="true"></button>
-        <button type="button" aria-label="Berufserfahrung" aria-current="false"></button>
-        <button type="button" aria-label="Ausbildung" aria-current="false"></button>
-        <button type="button" aria-label="Fähigkeiten" aria-current="false"></button>
       </div>
     </section>
 
