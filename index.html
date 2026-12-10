@@ -28,9 +28,21 @@
       --footer-h: calc(104px + env(safe-area-inset-bottom));
     }
     * { box-sizing: border-box; }
-    /* Blau oben und unten: Safari färbt Statusleiste und untere Leiste nach dem Seitenhintergrund;
-       die Seite beginnt und endet deshalb bewusst in Blau. */
-    html, body { margin: 0; background-color: var(--navy-1); }
+    /* Safari 26 färbt die Leisten getrennt: oben/unten nach einem fest stehenden (fixed/sticky),
+       vollbreiten Element am Rand, sonst nach dem Seitenhintergrund.
+       Oben: blauer Streifen .tint-top (12 px hoch, 5 px sichtbar). Unten: heller, fest stehender Fußbereich.
+       Ältere Safari-Versionen nutzen weiterhin theme-color. */
+    html, body { margin: 0; background-color: var(--bg); }
+    .tint-top {
+      position: fixed;
+      top: -7px;
+      left: 0;
+      width: 100%;
+      height: 12px;
+      background-color: var(--navy-1);
+      z-index: 20;
+      pointer-events: none;
+    }
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body {
@@ -129,12 +141,6 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: .04em;
-      text-transform: uppercase;
       text-decoration: none;
       -webkit-tap-highlight-color: transparent;
     }
@@ -162,6 +168,11 @@
       scroll-margin-top: 16px;
     }
     .vcard {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .15s, box-shadow .15s;
       background: #fff;
       border-radius: 24px;
       overflow: hidden;
@@ -184,11 +195,11 @@
       border: 3px solid #fff;
       object-fit: cover;
     }
-    .vc-name { margin: 0; padding-right: 44px; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+    .vc-name { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
     .vc-title { margin: 3px 0 0; font-size: 14px; line-height: 1.35; color: var(--subtitle); }
     .vc-chip {
       position: absolute;
-      top: 12px;
+      bottom: 12px;
       right: 14px;
       padding: 3px 8px;
       border-radius: 999px;
@@ -200,7 +211,9 @@
     }
     .vc-fields { list-style: none; margin: 0; padding: 4px 0; }
     .vc-fields li + li { border-top: 1px solid var(--line); }
-    .vc-fields a, .vc-fields .row {
+    .vcard:hover { box-shadow: 0 18px 46px rgba(21, 40, 77, .18); }
+    .vcard:active { transform: scale(.985); }
+    .vc-fields .row {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -223,15 +236,28 @@
     .vc-fields .txt { min-width: 0; flex: 1; }
     .vc-fields .label { display: block; color: var(--muted); font-size: 13px; }
     .vc-fields .value { display: block; font-size: 16px; overflow-wrap: anywhere; }
-    .vc-fields a:hover .value { text-decoration: underline; }
-    .vc-fields .go { flex: none; width: 18px; height: 18px; color: #b5bfce; }
+    .vc-chip { display: inline-flex; align-items: center; gap: 4px; }
+    .vc-chip svg { width: 12px; height: 12px; }
+    .vc-hint {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px 16px;
+      border-top: 1px solid var(--line);
+      color: var(--navy-2);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .vc-hint svg { width: 18px; height: 18px; }
 
     /* ---------- Fußbereich ---------- */
     footer {
       position: sticky;
       bottom: 0;
       z-index: 5;
-      background: var(--navy-1);
+      background-color: var(--bg);
+      box-shadow: 0 -10px 24px rgba(21, 40, 77, .06);
       padding: 24px 24px calc(24px + env(safe-area-inset-bottom));
     }
     .save {
@@ -242,15 +268,15 @@
       width: 100%;
       height: 56px;
       border-radius: 16px;
-      background: #fff;
-      color: var(--navy-1);
+      background: linear-gradient(180deg, var(--navy-2) 0%, #1f4a8a 100%);
+      color: #fff;
       font-size: 17px;
       font-weight: 600;
       text-decoration: none;
+      box-shadow: 0 8px 20px rgba(31, 74, 138, .28);
     }
-    .save:hover { background: #e8eef8; }
-    .save:focus-visible, .icons a:focus-visible, .vc-fields a:focus-visible, .more:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 3px; }
-    .save:focus-visible { outline-color: #fff; }
+    .save:hover { background: #1f4a8a; }
+    .save:focus-visible, .icons a:focus-visible, .vcard:focus-visible, .more:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 3px; }
 
     /* Kürzere Bildschirme: Kopf stufenweise verdichten, damit Text und Weiter-Knopf
        immer vollständig auf den ersten Bildschirm passen */
@@ -272,13 +298,14 @@
       .icons a { width: 60px; height: 60px; }
       .icons svg { width: 30px; height: 30px; }
       .about { font-size: 15px; margin: 14px auto 8px; }
-      .more { font-size: 0; gap: 0; margin-bottom: 8px; }
+      .more { margin-bottom: 8px; }
       .more .chev { width: 36px; height: 36px; }
     }
 
     @media (min-width: 560px) {
       html, body { background: #dde3ec; }
       body { padding: 48px 16px; }
+      .tint-top { display: none; }
       .card {
         min-height: 0;
         border-radius: 32px;
@@ -292,6 +319,7 @@
   </style>
 </head>
 <body>
+  <div class="tint-top" aria-hidden="true"></div>
   <div class="card">
     <section class="hero">
       <header>
@@ -322,53 +350,52 @@
         <p class="about">Von der Anforderung zur KI-Lösung: Ich konzipiere und entwickle Systeme, die auf Daten bauen und messbaren Nutzen stiften. Meine Stärke ist, Potenziale in Daten auszuschöpfen und Prozesse zu automatisieren.</p>
 
         <a class="more" href="#kontakt" aria-label="Zur Kontaktkarte">
-          Kontaktkarte
           <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
         </a>
       </div>
     </section>
 
     <section class="contact" id="kontakt" aria-label="Kontaktkarte">
-      <article class="vcard">
+      <a class="vcard" href="kontakt.vcf" aria-label="Kontaktkarte als vCard herunterladen">
         <div class="vc-head">
           <img class="vc-photo" src="foto.jpg" width="64" height="64" alt="">
           <div>
             <p class="vc-name">Dr. Markus Matoni</p>
             <p class="vc-title">Solution Architect &amp;<br>Software Engineer</p>
           </div>
-          <span class="vc-chip">vCard</span>
+          <span class="vc-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>vCard</span>
         </div>
         <ul class="vc-fields">
           <li>
-            <a href="mailto:markus.matoni@gmail.com">
+            <div class="row">
               <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4.8" width="18.4" height="14.4" rx="3"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg></span>
               <span class="txt"><span class="label">E-Mail</span><span class="value">markus.matoni@gmail.com</span></span>
-              <svg class="go" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
-            </a>
+            </div>
           </li>
           <li>
-            <a href="https://www.linkedin.com/in/markus-matoni/" rel="noopener">
+            <div class="row">
               <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="4"/><path d="M8 10.5V17"/><circle cx="8" cy="7.4" r=".4" fill="currentColor"/><path d="M11.8 17v-6.5M11.8 13.6a2.6 2.6 0 0 1 5.2 0V17"/></svg></span>
               <span class="txt"><span class="label">LinkedIn</span><span class="value">in/markus-matoni</span></span>
-              <svg class="go" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
-            </a>
+            </div>
           </li>
           <li>
-            <a href="https://orcid.org/0000-0003-4389-5871" rel="noopener">
+            <div class="row">
               <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M8.6 10.4V16.4"/><circle cx="8.6" cy="7.9" r=".4" fill="currentColor"/><path d="M11.6 16.4V7.9h2.3a4.25 4.25 0 0 1 0 8.5z"/></svg></span>
               <span class="txt"><span class="label">ORCID</span><span class="value">0000-0003-4389-5871</span></span>
-              <svg class="go" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
-            </a>
+            </div>
           </li>
           <li>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Hannover" rel="noopener">
+            <div class="row">
               <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 10.2c0 5.6-7.5 11.3-7.5 11.3s-7.5-5.7-7.5-11.3a7.5 7.5 0 0 1 15 0z"/><circle cx="12" cy="10.2" r="2.8"/></svg></span>
               <span class="txt"><span class="label">Ort</span><span class="value">Hannover, Deutschland</span></span>
-              <svg class="go" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
-            </a>
+            </div>
           </li>
         </ul>
-      </article>
+        <span class="vc-hint">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          Antippen, um die vCard zu speichern
+        </span>
+      </a>
     </section>
 
     <footer>
