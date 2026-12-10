@@ -174,8 +174,140 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 20px 24px;
+      padding: 16px 0 20px;
     }
+
+    /* Segment-Navigation über den Karten */
+    .tabs {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 0 24px 14px;
+      padding: 4px;
+      border-radius: 999px;
+      background: #e4e9f1;
+    }
+    .tabs-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 4);
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(21, 40, 77, .14);
+      transform: translateX(calc(var(--p, 0) * 100%));
+      will-change: transform;
+    }
+    .tabs button {
+      position: relative;
+      z-index: 1;
+      border: 0;
+      background: none;
+      padding: 8px 2px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: color .2s;
+    }
+    .tabs button[aria-selected="true"] { color: var(--navy-1); font-weight: 600; }
+    .tabs button:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; border-radius: 999px; }
+
+    /* Horizontal wischbare Karten; die nächste Karte schaut am Rand hervor */
+    .slider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 24px;
+      padding: 6px 24px 22px;
+      scrollbar-width: none;
+    }
+    .slider::-webkit-scrollbar { display: none; }
+    .slider::after { content: ""; flex: 0 0 12px; }
+    .slide {
+      flex: 0 0 calc(100% - 16px);
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+    .panel {
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 14px 40px rgba(21, 40, 77, .12);
+      overflow: hidden;
+    }
+    .p-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px 8px;
+    }
+    .p-head .ico {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--tile);
+      color: var(--icon);
+    }
+    .p-head .ico svg { width: 22px; height: 22px; }
+    .p-head h2 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+
+    /* Zeitleiste */
+    .tl { list-style: none; margin: 0; padding: 8px 20px 18px; }
+    .tl li { position: relative; padding: 0 0 14px 24px; }
+    .tl li:last-child { padding-bottom: 0; }
+    .tl li::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 15px;
+      bottom: -2px;
+      width: 2px;
+      background: #dde4ef;
+    }
+    .tl li:last-child::before { display: none; }
+    .tl li::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 2px solid var(--navy-2);
+      background: #fff;
+    }
+    .tl li:first-child::after { background: var(--navy-2); }
+    .tl-year {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #e6edf9;
+      color: var(--navy-2);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .tl h3 { margin: 0; font-size: 15px; line-height: 1.3; }
+    .tl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 4px 0 0; }
+    .tl-org { color: var(--muted); font-size: 13px; }
+    .tl-text { margin: 3px 0 0; font-size: 13.5px; line-height: 1.4; color: #3b4252; }
+
+    /* Fähigkeiten */
+    .skills { padding: 6px 20px 18px; }
+    .skills h3 { margin: 10px 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+    .skills h3:first-child { margin-top: 2px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .chips li { padding: 4px 10px; border-radius: 999px; background: #f0f3f8; font-size: 13px; color: #2b3240; }
+    .chips.accent li { background: #e3ecfa; color: var(--navy-1); font-weight: 500; }
+    .langs { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+
     .vcard {
       display: block;
       color: inherit;
@@ -301,6 +433,9 @@
       .icons svg { width: 34px; height: 34px; }
       .about { font-size: 17px; line-height: 1.5; padding: 20px 0 12px; max-width: 36ch; }
       .more { margin-bottom: 20px; }
+      .panel .p-head { display: none; }
+      .tl, .skills { padding-top: 18px; }
+      .skills h3:first-child { margin-top: 0; }
     }
     @media (max-width: 559px) and (max-height: 600px) {
       header { padding-top: calc(10px + env(safe-area-inset-top)); padding-bottom: 66px; }
@@ -312,12 +447,22 @@
       .about { font-size: 15.5px; padding: 16px 0 8px; }
       .more { margin-bottom: 14px; }
       .more .chev { width: 36px; height: 36px; }
-      .contact { padding: 14px 24px; }
+      .contact { padding: 10px 0 12px; }
+      .tabs { margin-bottom: 10px; }
+      .tabs button { padding: 6px 2px; font-size: 12px; }
+      .p-head { padding: 14px 18px 4px; }
+      .tl { padding: 6px 18px 14px; }
+      .tl li { padding-bottom: 10px; }
+      .tl-text { display: none; }
+      .tl, .skills { padding-top: 14px; }
+      .vc-fields .row { padding: 7px 18px; }
+      .vc-hint { padding: 9px 18px 10px; }
+      .skills h3 { margin: 8px 0 5px; }
+      .skills { padding: 4px 18px 14px; }
+      .chips li { padding: 3px 9px; font-size: 12px; }
       .vc-head { padding: 16px 18px; }
       .vc-photo { width: 54px; height: 54px; }
-      .vc-fields .row { padding: 9px 18px; }
       .vc-fields .ico { width: 38px; height: 38px; border-radius: 12px; }
-      .vc-hint { padding: 11px 18px 12px; }
     }
 
     @media (min-width: 560px) {
@@ -331,7 +476,7 @@
         box-shadow: 0 24px 60px rgba(21, 40, 77, .18);
       }
       .hero { min-height: 0; padding-bottom: 0; }
-      .contact { min-height: 0; padding: 8px 24px 32px; }
+      .contact { min-height: 0; padding: 8px 0 24px; }
       header { padding-top: 32px; }
       .about { padding: 30px 0 22px; }
       .more { margin-top: 0; }
@@ -375,47 +520,117 @@
       </div>
     </section>
 
-    <section class="contact" id="kontakt" aria-label="Kontaktkarte">
-      <a class="vcard" href="kontakt.vcf" aria-label="Kontaktkarte als vCard herunterladen">
-        <div class="vc-head">
-          <img class="vc-photo" src="foto.jpg" width="64" height="64" alt="">
-          <div>
-            <p class="vc-name">Dr. Markus Matoni</p>
-            <p class="vc-title">Solution Architect &amp;<br>Software Engineer</p>
+    <section class="contact" id="kontakt" aria-label="Mehr über mich">
+      <div class="tabs" role="tablist" aria-label="Bereiche">
+        <span class="tabs-pill" aria-hidden="true"></span>
+        <button type="button" role="tab" aria-selected="true" aria-controls="p-kontakt">Kontakt</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="p-beruf">Beruf</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="p-ausbildung">Ausbildung</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="p-skills">Fähigkeiten</button>
+      </div>
+
+      <div class="slider" tabindex="0" aria-label="Karten, horizontal wischen">
+        <a class="vcard slide" id="p-kontakt" href="kontakt.vcf" aria-label="Kontaktkarte als vCard herunterladen">
+          <div class="vc-head">
+            <img class="vc-photo" src="foto.jpg" width="64" height="64" alt="">
+            <div>
+              <p class="vc-name">Dr. Markus Matoni</p>
+              <p class="vc-title">Solution Architect &amp;<br>Software Engineer</p>
+            </div>
+            <span class="vc-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>vCard</span>
           </div>
-          <span class="vc-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>vCard</span>
-        </div>
-        <ul class="vc-fields">
-          <li>
-            <div class="row">
-              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4.8" width="18.4" height="14.4" rx="3"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg></span>
-              <span class="txt"><span class="label">E-Mail</span><span class="value">markus.matoni@gmail.com</span></span>
-            </div>
-          </li>
-          <li>
-            <div class="row">
-              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="4"/><path d="M8 10.5V17"/><circle cx="8" cy="7.4" r=".4" fill="currentColor"/><path d="M11.8 17v-6.5M11.8 13.6a2.6 2.6 0 0 1 5.2 0V17"/></svg></span>
-              <span class="txt"><span class="label">LinkedIn</span><span class="value">in/markus-matoni</span></span>
-            </div>
-          </li>
-          <li>
-            <div class="row">
-              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M8.6 10.4V16.4"/><circle cx="8.6" cy="7.9" r=".4" fill="currentColor"/><path d="M11.6 16.4V7.9h2.3a4.25 4.25 0 0 1 0 8.5z"/></svg></span>
-              <span class="txt"><span class="label">ORCID</span><span class="value">0000-0003-4389-5871</span></span>
-            </div>
-          </li>
-          <li>
-            <div class="row">
-              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 10.2c0 5.6-7.5 11.3-7.5 11.3s-7.5-5.7-7.5-11.3a7.5 7.5 0 0 1 15 0z"/><circle cx="12" cy="10.2" r="2.8"/></svg></span>
-              <span class="txt"><span class="label">Ort</span><span class="value">Hannover, Deutschland</span></span>
-            </div>
-          </li>
-        </ul>
-        <span class="vc-hint">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-          Antippen, um die vCard zu speichern
-        </span>
-      </a>
+          <ul class="vc-fields">
+            <li>
+              <div class="row">
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4.8" width="18.4" height="14.4" rx="3"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg></span>
+                <span class="txt"><span class="label">E-Mail</span><span class="value">markus.matoni@gmail.com</span></span>
+              </div>
+            </li>
+            <li>
+              <div class="row">
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="4"/><path d="M8 10.5V17"/><circle cx="8" cy="7.4" r=".4" fill="currentColor"/><path d="M11.8 17v-6.5M11.8 13.6a2.6 2.6 0 0 1 5.2 0V17"/></svg></span>
+                <span class="txt"><span class="label">LinkedIn</span><span class="value">in/markus-matoni</span></span>
+              </div>
+            </li>
+            <li>
+              <div class="row">
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M8.6 10.4V16.4"/><circle cx="8.6" cy="7.9" r=".4" fill="currentColor"/><path d="M11.6 16.4V7.9h2.3a4.25 4.25 0 0 1 0 8.5z"/></svg></span>
+                <span class="txt"><span class="label">ORCID</span><span class="value">0000-0003-4389-5871</span></span>
+              </div>
+            </li>
+            <li>
+              <div class="row">
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 10.2c0 5.6-7.5 11.3-7.5 11.3s-7.5-5.7-7.5-11.3a7.5 7.5 0 0 1 15 0z"/><circle cx="12" cy="10.2" r="2.8"/></svg></span>
+                <span class="txt"><span class="label">Ort</span><span class="value">Hannover, Deutschland</span></span>
+              </div>
+            </li>
+          </ul>
+          <span class="vc-hint">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            Antippen, um die vCard zu speichern
+          </span>
+        </a>
+
+        <article class="panel slide" id="p-beruf" aria-label="Berufserfahrung">
+          <div class="p-head"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></svg></span><h2>Berufserfahrung</h2></div>
+          <ol class="tl">
+            <li>
+              <h3>Solution Architect · Research Software Engineer</h3>
+              <p class="tl-meta"><span class="tl-year">seit 2026</span><span class="tl-org">Verbundzentrale des GBV (VZG), Göttingen</span></p>
+              <p class="tl-text">Forschungssoftware als Dienst</p>
+            </li>
+            <li>
+              <h3>Information Scientist · Research Software Engineer</h3>
+              <p class="tl-meta"><span class="tl-year">2023 – 2025</span><span class="tl-org">GWDG, Göttingen</span></p>
+              <p class="tl-text">Datenqualitäts-App mit KI-Assistenz</p>
+            </li>
+            <li>
+              <h3>Solution Architect · Research Software Engineer</h3>
+              <p class="tl-meta"><span class="tl-year">2015 – 2023</span><span class="tl-org">Universität Göttingen · SUB</span></p>
+              <p class="tl-text">Infrastrukturen &amp; Projektleitung</p>
+            </li>
+            <li>
+              <h3>Full Stack Developer</h3>
+              <p class="tl-meta"><span class="tl-year">2012 – 2015</span><span class="tl-org">DV-Nordrhein, Dinslaken</span></p>
+              <p class="tl-text">Kundenprojekte</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="panel slide" id="p-ausbildung" aria-label="Ausbildung">
+          <div class="p-head"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11M21.5 9v5"/></svg></span><h2>Ausbildung</h2></div>
+          <ol class="tl">
+            <li>
+              <h3>Promotion (Dr. rer. nat.), Informatik</h3>
+              <p class="tl-meta"><span class="tl-year">2026</span><span class="tl-org">Philipps-Universität Marburg</span></p>
+              <p class="tl-text">Dissertation zur Qualität heterogener Daten</p>
+            </li>
+            <li>
+              <h3>Master of Science, Angewandte Informatik</h3>
+              <p class="tl-meta"><span class="tl-year">2015</span><span class="tl-org">Universität Göttingen</span></p>
+            </li>
+            <li>
+              <h3>Bachelor of Science, Angewandte Informatik</h3>
+              <p class="tl-meta"><span class="tl-year">2012</span><span class="tl-org">Universität Göttingen</span></p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="panel slide" id="p-skills" aria-label="Fähigkeiten">
+          <div class="p-head"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.9l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/></svg></span><h2>Fähigkeiten</h2></div>
+          <div class="skills">
+            <h3>KI &amp; Daten</h3>
+            <ul class="chips accent"><li>Sprachmodelle (LLM)</li><li>Datenqualität</li><li>Vektorsuche</li><li>OpenSearch</li></ul>
+            <h3>Architektur &amp; Methodik</h3>
+            <ul class="chips"><li>Softwarearchitektur</li><li>Anforderungsanalyse</li><li>Modellgetrieben</li><li>Scrum &amp; Kanban</li></ul>
+            <h3>Entwicklung</h3>
+            <ul class="chips"><li>Python</li><li>FastAPI</li><li>Django</li><li>REST/OpenAPI</li><li>PostgreSQL</li><li>TypeScript</li><li>Vue 3</li></ul>
+            <h3>Betrieb</h3>
+            <ul class="chips"><li>Docker</li><li>Kubernetes</li><li>CI/CD</li><li>Release-Automatisierung</li><li>SSO</li></ul>
+            <p class="langs">Deutsch (Muttersprache) · Englisch (C1)</p>
+          </div>
+        </article>
+      </div>
     </section>
 
     <footer>
@@ -425,5 +640,31 @@
       </a>
     </footer>
   </div>
+  <script>
+    // Segment-Navigation mit den wischbaren Karten koppeln
+    (function () {
+      var slider = document.querySelector('.slider');
+      var tabs = document.querySelector('.tabs');
+      if (!slider || !tabs) return;
+      var slides = slider.querySelectorAll('.slide');
+      var buttons = tabs.querySelectorAll('button');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function step() { return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 1; }
+      function update() {
+        var p = Math.max(0, Math.min(slides.length - 1, slider.scrollLeft / step()));
+        tabs.style.setProperty('--p', p);
+        var i = Math.round(p);
+        buttons.forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+      }
+      buttons.forEach(function (b, k) {
+        b.addEventListener('click', function () {
+          slider.scrollTo({ left: k * step(), behavior: reduce ? 'auto' : 'smooth' });
+        });
+      });
+      slider.addEventListener('scroll', function () { requestAnimationFrame(update); }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
 </body>
 </html>
