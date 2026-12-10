@@ -23,11 +23,16 @@
       --icon: #1c3561;
       --subtitle: #c3d5f2;
       --tile: #eef2f8;
+      --line: #edf0f5;
+      /* Höhe des blauen Fußbereichs (Knopf 56 px + 2 × 24 px Abstand) */
+      --footer-h: calc(104px + env(safe-area-inset-bottom));
     }
     * { box-sizing: border-box; }
     /* Blau oben und unten: Safari färbt Statusleiste und untere Leiste nach dem Seitenhintergrund;
        die Seite beginnt und endet deshalb bewusst in Blau. */
     html, body { margin: 0; background-color: var(--navy-1); }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body {
       color: var(--text);
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -42,6 +47,15 @@
       display: flex;
       flex-direction: column;
       background: var(--bg);
+    }
+
+    /* ---------- Erster Bildschirm: Kopf, Symbole, Text, Weiter-Knopf ---------- */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      /* füllt genau den sichtbaren Bereich über dem Fußbereich (svh = mit eingeblendeten Safari-Leisten) */
+      min-height: calc(100vh - var(--footer-h));
+      min-height: calc(100svh - var(--footer-h));
     }
     header {
       background: linear-gradient(180deg, var(--navy-1) 0%, var(--navy-2) 100%);
@@ -72,15 +86,17 @@
       white-space: nowrap;
       margin: 0;
     }
-    main {
+    .intro {
       flex: 1;
-      padding: 0 24px 32px;
+      display: flex;
+      flex-direction: column;
+      padding: 0 24px;
     }
     .icons {
       position: relative;
       display: flex;
       justify-content: center;
-      gap: 28px;
+      gap: 24px;
       list-style: none;
       margin: -58px 0 0;
       padding: 0;
@@ -98,49 +114,119 @@
     }
     .icons a:hover { box-shadow: 0 12px 30px rgba(21, 40, 77, .24); }
     .icons a:active { transform: scale(.95); }
-    .icons svg { width: 34px; height: 34px; }
+    .icons svg { width: 38px; height: 38px; }
     .about {
       color: var(--muted);
       font-size: 17px;
       line-height: 1.6;
       text-align: center;
       max-width: 34ch;
-      margin: 28px auto 28px;
+      margin: 26px auto 20px;
       text-wrap: balance;
     }
-    .details {
-      list-style: none;
-      margin: 0;
-      padding: 6px 0;
-      background: #fff;
-      border-radius: 20px;
-      box-shadow: 0 6px 22px rgba(21, 40, 77, .07);
+    .more {
+      margin: auto auto 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
     }
-    .details li + li { border-top: 1px solid #edf0f5; }
-    .details a {
+    .more .chev {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--icon);
+      box-shadow: 0 6px 16px rgba(21, 40, 77, .12);
+      animation: nudge 2.4s ease-in-out infinite;
+    }
+    .more .chev svg { width: 22px; height: 22px; }
+    @keyframes nudge {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(5px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .more .chev { animation: none; } }
+
+    /* ---------- Kontaktkarte (erst nach Scrollen oder Tippen sichtbar) ---------- */
+    .contact {
+      padding: 8px 24px 32px;
+      scroll-margin-top: 16px;
+    }
+    .vcard {
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(21, 40, 77, .12);
+    }
+    .vc-head {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 16px;
-      padding: 14px 18px;
+      padding: 22px 20px;
+      background: linear-gradient(135deg, var(--navy-1) 0%, var(--navy-2) 100%);
+      color: #fff;
+    }
+    .vc-photo {
+      flex: none;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      object-fit: cover;
+    }
+    .vc-name { margin: 0; padding-right: 44px; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+    .vc-title { margin: 3px 0 0; font-size: 14px; line-height: 1.35; color: var(--subtitle); }
+    .vc-chip {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .14);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .06em;
+    }
+    .vc-fields { list-style: none; margin: 0; padding: 4px 0; }
+    .vc-fields li + li { border-top: 1px solid var(--line); }
+    .vc-fields a, .vc-fields .row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 20px;
       color: var(--text);
       text-decoration: none;
       min-width: 0;
     }
-    .details .ico {
+    .vc-fields .ico {
       flex: none;
       display: grid;
       place-items: center;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
       background: var(--tile);
       color: var(--icon);
     }
-    .details .ico svg { width: 24px; height: 24px; }
-    .details .txt { min-width: 0; }
-    .details .label { display: block; color: var(--muted); font-size: 14px; }
-    .details .value { display: block; font-size: 17px; overflow-wrap: anywhere; }
-    .details a:hover .value { text-decoration: underline; }
+    .vc-fields .ico svg { width: 22px; height: 22px; }
+    .vc-fields .txt { min-width: 0; flex: 1; }
+    .vc-fields .label { display: block; color: var(--muted); font-size: 13px; }
+    .vc-fields .value { display: block; font-size: 16px; overflow-wrap: anywhere; }
+    .vc-fields a:hover .value { text-decoration: underline; }
+    .vc-fields .go { flex: none; width: 18px; height: 18px; color: #b5bfce; }
+
+    /* ---------- Fußbereich ---------- */
     footer {
       position: sticky;
       bottom: 0;
@@ -154,7 +240,7 @@
       justify-content: center;
       gap: 10px;
       width: 100%;
-      padding: 17px 20px;
+      height: 56px;
       border-radius: 16px;
       background: #fff;
       color: var(--navy-1);
@@ -163,8 +249,33 @@
       text-decoration: none;
     }
     .save:hover { background: #e8eef8; }
-    .save:focus-visible, .icons a:focus-visible, .details a:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 3px; }
+    .save:focus-visible, .icons a:focus-visible, .vc-fields a:focus-visible, .more:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 3px; }
     .save:focus-visible { outline-color: #fff; }
+
+    /* Kürzere Bildschirme: Kopf stufenweise verdichten, damit Text und Weiter-Knopf
+       immer vollständig auf den ersten Bildschirm passen */
+    @media (max-width: 559px) and (max-height: 760px) {
+      header { padding-bottom: 76px; }
+      .photo { width: clamp(84px, 17svh, 140px); height: clamp(84px, 17svh, 140px); border-width: 5px; margin-bottom: 10px; }
+      h1 { font-size: 27px; margin-bottom: 4px; }
+      .icons { margin-top: -50px; gap: 20px; }
+      .icons a { width: 70px; height: 70px; }
+      .icons svg { width: 34px; height: 34px; }
+      .about { font-size: 16px; line-height: 1.5; margin: 18px auto 12px; max-width: 36ch; }
+      .more { margin-bottom: 10px; }
+    }
+    @media (max-width: 559px) and (max-height: 600px) {
+      header { padding-top: calc(10px + env(safe-area-inset-top)); padding-bottom: 66px; }
+      h1 { font-size: 24px; }
+      .role { font-size: 14px; }
+      .icons { margin-top: -44px; gap: 18px; }
+      .icons a { width: 60px; height: 60px; }
+      .icons svg { width: 30px; height: 30px; }
+      .about { font-size: 15px; margin: 14px auto 8px; }
+      .more { font-size: 0; gap: 0; margin-bottom: 8px; }
+      .more .chev { width: 36px; height: 36px; }
+    }
+
     @media (min-width: 560px) {
       html, body { background: #dde3ec; }
       body { padding: 48px 16px; }
@@ -174,49 +285,91 @@
         overflow: hidden;
         box-shadow: 0 24px 60px rgba(21, 40, 77, .18);
       }
+      .hero { min-height: 0; }
       header { padding-top: 32px; }
+      .more { margin-top: 8px; }
     }
   </style>
 </head>
 <body>
   <div class="card">
-    <header>
-      <img class="photo" src="foto.jpg" width="160" height="160" alt="Porträtfoto von Dr. Markus Matoni">
-      <h1>Dr. Markus Matoni</h1>
-      <p class="role">Solution Architect &amp; Software Engineer</p>
-    </header>
+    <section class="hero">
+      <header>
+        <img class="photo" src="foto.jpg" width="160" height="160" alt="Porträtfoto von Dr. Markus Matoni">
+        <h1>Dr. Markus Matoni</h1>
+        <p class="role">Solution Architect &amp; Software Engineer</p>
+      </header>
 
-    <main>
-      <ul class="icons">
-        <li>
-          <a href="mailto:markus.matoni@gmail.com" aria-label="E-Mail an markus.matoni@gmail.com" title="E-Mail">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4.8" width="18.4" height="14.4" rx="3"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.linkedin.com/in/markus-matoni/" rel="noopener" aria-label="LinkedIn-Profil von Markus Matoni" title="LinkedIn">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="4"/><path d="M8 10.5V17"/><circle cx="8" cy="7.4" r=".4" fill="currentColor"/><path d="M11.8 17v-6.5M11.8 13.6a2.6 2.6 0 0 1 5.2 0V17"/></svg>
-          </a>
-        </li>
-      </ul>
+      <div class="intro">
+        <ul class="icons">
+          <li>
+            <a href="mailto:markus.matoni@gmail.com" aria-label="E-Mail an markus.matoni@gmail.com" title="E-Mail">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4.8" width="18.4" height="14.4" rx="3"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/markus-matoni/" rel="noopener" aria-label="LinkedIn-Profil von Markus Matoni" title="LinkedIn">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="4"/><path d="M8 10.5V17"/><circle cx="8" cy="7.4" r=".4" fill="currentColor"/><path d="M11.8 17v-6.5M11.8 13.6a2.6 2.6 0 0 1 5.2 0V17"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Hannover" rel="noopener" aria-label="Standort: Hannover (Karte öffnen)" title="Hannover">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 10.2c0 5.6-7.5 11.3-7.5 11.3s-7.5-5.7-7.5-11.3a7.5 7.5 0 0 1 15 0z"/><circle cx="12" cy="10.2" r="2.8"/></svg>
+            </a>
+          </li>
+        </ul>
 
-      <p class="about">Von der Anforderung zur KI-Lösung: Ich konzipiere und entwickle Systeme, die auf Daten bauen und messbaren Nutzen stiften. Meine Stärke ist, Potenziale in Daten auszuschöpfen und Prozesse zu automatisieren.</p>
+        <p class="about">Von der Anforderung zur KI-Lösung: Ich konzipiere und entwickle Systeme, die auf Daten bauen und messbaren Nutzen stiften. Meine Stärke ist, Potenziale in Daten auszuschöpfen und Prozesse zu automatisieren.</p>
 
-      <ul class="details">
-        <li>
-          <a href="mailto:markus.matoni@gmail.com">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4.8" width="18.4" height="14.4" rx="3"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg></span>
-            <span class="txt"><span class="label">E-Mail</span><span class="value">markus.matoni@gmail.com</span></span>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.linkedin.com/in/markus-matoni/" rel="noopener">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="4"/><path d="M8 10.5V17"/><circle cx="8" cy="7.4" r=".4" fill="currentColor"/><path d="M11.8 17v-6.5M11.8 13.6a2.6 2.6 0 0 1 5.2 0V17"/></svg></span>
-            <span class="txt"><span class="label">LinkedIn</span><span class="value">linkedin.com/in/markus-matoni</span></span>
-          </a>
-        </li>
-      </ul>
-    </main>
+        <a class="more" href="#kontakt" aria-label="Zur Kontaktkarte">
+          Kontaktkarte
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="contact" id="kontakt" aria-label="Kontaktkarte">
+      <article class="vcard">
+        <div class="vc-head">
+          <img class="vc-photo" src="foto.jpg" width="64" height="64" alt="">
+          <div>
+            <p class="vc-name">Dr. Markus Matoni</p>
+            <p class="vc-title">Solution Architect &amp;<br>Software Engineer</p>
+          </div>
+          <span class="vc-chip">vCard</span>
+        </div>
+        <ul class="vc-fields">
+          <li>
+            <a href="mailto:markus.matoni@gmail.com">
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4.8" width="18.4" height="14.4" rx="3"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg></span>
+              <span class="txt"><span class="label">E-Mail</span><span class="value">markus.matoni@gmail.com</span></span>
+              <svg class="go" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/markus-matoni/" rel="noopener">
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="4"/><path d="M8 10.5V17"/><circle cx="8" cy="7.4" r=".4" fill="currentColor"/><path d="M11.8 17v-6.5M11.8 13.6a2.6 2.6 0 0 1 5.2 0V17"/></svg></span>
+              <span class="txt"><span class="label">LinkedIn</span><span class="value">in/markus-matoni</span></span>
+              <svg class="go" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://orcid.org/0000-0003-4389-5871" rel="noopener">
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M8.6 10.4V16.4"/><circle cx="8.6" cy="7.9" r=".4" fill="currentColor"/><path d="M11.6 16.4V7.9h2.3a4.25 4.25 0 0 1 0 8.5z"/></svg></span>
+              <span class="txt"><span class="label">ORCID</span><span class="value">0000-0003-4389-5871</span></span>
+              <svg class="go" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Hannover" rel="noopener">
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 10.2c0 5.6-7.5 11.3-7.5 11.3s-7.5-5.7-7.5-11.3a7.5 7.5 0 0 1 15 0z"/><circle cx="12" cy="10.2" r="2.8"/></svg></span>
+              <span class="txt"><span class="label">Ort</span><span class="value">Hannover, Deutschland</span></span>
+              <svg class="go" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+          </li>
+        </ul>
+      </article>
+    </section>
 
     <footer>
       <a class="save" href="kontakt.vcf">
